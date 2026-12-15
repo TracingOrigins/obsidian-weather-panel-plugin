@@ -1,0 +1,11 @@
+{
+  "id": "weather-panel",
+  "name": "Weather Panel",
+  "version": "1.0.0",
+  "minAppVersion": "1.13.4",
+  "description": "Real-time weather, hourly and 7-day forecasts, air quality, lifestyle indices, and clothing reminders.",
+  "author": "Kevin",
+  "authorUrl": "https://github.com/TracingOrigins",
+	"fundingUrl": "https://support.tracingorigins.top",
+	"isDesktopOnly": false
+}
