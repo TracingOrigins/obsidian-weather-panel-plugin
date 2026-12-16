@@ -1,6 +1,6 @@
 {
     "name": "weather-panel",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "description": "Sidebar weather panel powered by QWeather, with forecasts, air quality and clothing advice.",
     "author": "Kevin",
     "license": "MIT",
