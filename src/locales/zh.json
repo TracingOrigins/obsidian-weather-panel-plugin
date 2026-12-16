@@ -92,6 +92,8 @@
   "set_show_air": "显示空气质量",
   "set_show_indices": "显示生活指数",
   "set_show_alerts": "显示天气预警",
+  "set_show_header": "显示顶部栏（刷新与设置按钮）",
+  "settings": "设置",
   "set_privacy": "隐私",
   "set_privacy_desc": "天气数据来自和风天气。凭据仅保存在仓库的 data.json，插件不收集任何使用数据。",
   "set_celsius": "摄氏度",

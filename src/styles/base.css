@@ -1,35 +1,128 @@
 /* Weather Panel — 样式源：由 esbuild 聚合到 dist/styles.css
-   选择器前缀：mw- / mwq- / weather-panel-host */
+   选择器前缀：wp- / wpq- / weather-panel-host */
 
 .workspace-leaf-content[data-type='weather-panel'] .view-content {
   padding: 0;
   overflow-x: hidden;
 }
 
-.mw-panel {
-  --mw-text: var(--text-normal, #333);
-  --mw-muted: var(--text-muted, #777);
-  --mw-card: var(--background-primary-alt, var(--background-secondary, #fff));
-  --mw-line: var(--background-modifier-border, rgba(128, 128, 128, .20));
-  --mw-accent: var(--interactive-accent, #4183c4);
-  --mw-btn: var(--background-modifier-hover, rgba(0, 0, 0, .05));
-  --mw-btn-hover: var(--background-modifier-active, rgba(0, 0, 0, .08));
+.wp-panel {
+  --wp-text: var(--text-normal, #333);
+  --wp-muted: var(--text-muted, #777);
+  --wp-card: var(--background-primary-alt, var(--background-secondary, #fff));
+  --wp-line: var(--background-modifier-border, rgba(128, 128, 128, .20));
+  --wp-accent: var(--interactive-accent, #4183c4);
+  --wp-btn: var(--background-modifier-hover, rgba(0, 0, 0, .05));
+  --wp-btn-hover: var(--background-modifier-active, rgba(0, 0, 0, .08));
 
   box-sizing: border-box;
   width: 100%;
-  padding: 10px;
-  color: var(--mw-text);
+  padding: 12px;
+  color: var(--wp-text);
   font-family: var(--font-interface, inherit);
   font-size: var(--font-ui-size, 13px);
   line-height: 1.5;
   overflow-x: hidden;
 }
 
-.mw-panel *, .mw-panel *::before, .mw-panel *::after { box-sizing: border-box; }
-.mw-panel button { font: inherit; color: inherit; font-family: var(--font-interface, inherit); }
+.wp-panel *, .wp-panel *::before, .wp-panel *::after { box-sizing: border-box; }
+.wp-panel button {
+  font: inherit; color: inherit;
+  font-family: var(--font-interface, inherit);
+  background-color: Transparent;
+  border: none;
+  outline: none;
+  box-shadow: none;
+}
+.wp-panel button:not(.wp-btn.wp-refresh):hover {
+  background-color: transparent;
+  box-shadow: none;
+}
+/* ---------- 面板顶部栏 ---------- */
+.wp-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-height: 24px;
+  padding: 0 2px;
+  margin-bottom: 8px;
+  flex-shrink: 0;
+}
+.wp-header-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  min-width: 0;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--wp-text);
+}
+.wp-header-brand svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.wp-header-name {
+  display: inline-flex;
+  align-items: center;
+  height: 100%;
+  line-height: 1;
+  white-space: nowrap;
+}
+.wp-header-sub {
+  display: inline-flex;
+  align-items: center;
+  height: 100%;
+  font-size: 10.5px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--wp-muted);
+  white-space: nowrap;
+}
+.wp-header-actions { display: flex; gap: 2px; flex-shrink: 0; }
+.wp-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 24px;
+  min-height: 24px;
+  padding: 3px 5px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--wp-muted);
+  cursor: pointer;
+  font-size: 12px;
+  line-height: 1.4;
+  white-space: nowrap;
+  user-select: none;
+  transition: background-color .12s ease, border-color .12s ease, color .12s ease;
+}
+.wp-icon-btn svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.wp-icon-btn:hover { background: var(--wp-btn); color: var(--wp-text); }
+.wp-icon-btn:focus-visible { outline: 2px solid var(--wp-accent); outline-offset: 1px; }
+.wp-icon-btn:active { transform: translateY(1px); }
 
 /* ---------- 顶部天气主卡 ---------- */
-.mw-hero {
+.wp-hero {
   position: relative;
   border-radius: 16px;
   padding: 16px 16px 14px;
@@ -39,7 +132,7 @@
   box-shadow: 0 8px 22px rgba(0, 0, 0, .18);
   overflow: hidden;
 }
-.mw-hero::after {
+.wp-hero::after {
   content: "";
   position: absolute;
   right: -30px;
@@ -50,29 +143,29 @@
   background: rgba(255, 255, 255, .10);
   pointer-events: none;
 }
-.mw-kind-clear  { background: linear-gradient(135deg, rgba(46, 134, 214, 0.6), rgba(242, 172, 87, 0.6)); }
-.mw-kind-cloudy { background: linear-gradient(135deg, rgba(79, 113, 141, 0.6), rgba(147, 174, 192, 0.6)); }
-.mw-kind-rain   { background: linear-gradient(135deg, rgba(53, 78, 107, 0.6), rgba(109, 143, 173, 0.6)); }
-.mw-kind-snow   { background: linear-gradient(135deg, rgba(99, 134, 168, 0.6), rgba(191, 210, 224, 0.6)); }
-.mw-kind-fog    { background: linear-gradient(135deg, rgba(102, 117, 125, 0.6), rgba(174, 186, 192, 0.6)); }
-.mw-kind-wind   { background: linear-gradient(135deg, rgba(61, 108, 136, 0.6), rgba(134, 176, 189, 0.6)); }
-.mw-kind-haze   { background: linear-gradient(135deg, rgba(119, 109, 80, 0.6), rgba(176, 163, 122, 0.6)); }
+.wp-kind-clear  { background: linear-gradient(135deg, rgba(46, 134, 214, 0.6), rgba(242, 172, 87, 0.6)); }
+.wp-kind-cloudy { background: linear-gradient(135deg, rgba(79, 113, 141, 0.6), rgba(147, 174, 192, 0.6)); }
+.wp-kind-rain   { background: linear-gradient(135deg, rgba(53, 78, 107, 0.6), rgba(109, 143, 173, 0.6)); }
+.wp-kind-snow   { background: linear-gradient(135deg, rgba(99, 134, 168, 0.6), rgba(191, 210, 224, 0.6)); }
+.wp-kind-fog    { background: linear-gradient(135deg, rgba(102, 117, 125, 0.6), rgba(174, 186, 192, 0.6)); }
+.wp-kind-wind   { background: linear-gradient(135deg, rgba(61, 108, 136, 0.6), rgba(134, 176, 189, 0.6)); }
+.wp-kind-haze   { background: linear-gradient(135deg, rgba(119, 109, 80, 0.6), rgba(176, 163, 122, 0.6)); }
 
-.mw-hero-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-.mw-city { font-size: 17px; font-weight: 700; letter-spacing: .5px; }
-.mw-date { font-size: 11px; opacity: .85; margin-top: 2px; }
-.mw-updated { font-size: 10px; opacity: .8; white-space: nowrap; margin-top: 3px; }
+.wp-hero-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.wp-city { font-size: 17px; font-weight: 700; letter-spacing: .5px; }
+.wp-date { font-size: 11px; opacity: .85; margin-top: 2px; }
+.wp-updated { font-size: 10px; opacity: .8; white-space: nowrap; margin-top: 3px; }
 
-.mw-hero-main { display: flex; align-items: center; gap: 14px; margin: 14px 0 10px; }
-.mw-temp { font-size: 56px; font-weight: 300; line-height: 1; letter-spacing: -2px; }
-.mw-temp span { font-size: 28px; vertical-align: super; font-weight: 400; }
-.mw-cond { display: flex; flex-direction: column; gap: 1px; }
-.mw-cond-icon { font-size: 34px; line-height: 1.1; }
-.mw-cond-text { font-size: 15px; font-weight: 600; }
-.mw-feels { font-size: 11px; opacity: .85; }
+.wp-hero-main { display: flex; align-items: center; gap: 14px; margin: 14px 0 10px; }
+.wp-temp { font-size: 56px; font-weight: 300; line-height: 1; letter-spacing: -2px; }
+.wp-temp span { font-size: 28px; vertical-align: super; font-weight: 400; }
+.wp-cond { display: flex; flex-direction: column; gap: 1px; }
+.wp-cond-icon { font-size: 34px; line-height: 1.1; }
+.wp-cond-text { font-size: 15px; font-weight: 600; }
+.wp-feels { font-size: 11px; opacity: .85; }
 
-.mw-hero-pills { display: flex; flex-wrap: wrap; gap: 6px; }
-.mw-hero-pills span {
+.wp-hero-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.wp-hero-pills span {
   font-size: 11px;
   padding: 4px 9px;
   border-radius: 999px;
@@ -80,44 +173,44 @@
 }
 
 /* ---------- 预警 ---------- */
-.mw-alerts { margin-bottom: 12px; display: grid; gap: 8px; }
-.mw-alert {
+.wp-alerts { margin-bottom: 12px; display: grid; gap: 8px; }
+.wp-alert {
   border: 1px solid rgba(230, 90, 70, .45);
   background: rgba(230, 90, 70, .12);
   border-radius: 12px;
   padding: 10px 12px;
 }
-.mw-alert-title { font-size: 12px; font-weight: 700; color: #f08a76; }
-.mw-alert-text { font-size: 11px; opacity: .85; margin-top: 4px; }
+.wp-alert-title { font-size: 12px; font-weight: 700; color: #f08a76; }
+.wp-alert-text { font-size: 11px; opacity: .85; margin-top: 4px; }
 
 /* ---------- 通用卡片 ---------- */
-.mw-card {
-  background: color-mix(in srgb, var(--mw-card) 30%, transparent);
-  border: 1px solid var(--mw-line);
+.wp-card {
+  background: color-mix(in srgb, var(--wp-card) 30%, transparent);
+  border: 1px solid var(--wp-line);
   border-radius: 14px;
   padding: 12px;
   margin-bottom: 12px;
 }
-.mw-card-title {
+.wp-card-title {
   margin: 0 0 10px;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: .6px;
   text-transform: uppercase;
-  color: var(--mw-muted);
+  color: var(--wp-muted);
 }
 
 /* ---------- 逐小时 ---------- */
-.mw-hours {
+.wp-hours {
   display: flex;
   gap: 8px;
   overflow-x: auto;
   padding-bottom: 6px;
   scrollbar-width: thin;
 }
-.mw-hours::-webkit-scrollbar { height: 5px; }
-.mw-hours::-webkit-scrollbar-thumb { background: var(--mw-line); border-radius: 4px; }
-.mw-hour {
+.wp-hours::-webkit-scrollbar { height: 5px; }
+.wp-hours::-webkit-scrollbar-thumb { background: var(--wp-line); border-radius: 4px; }
+.wp-hour {
   flex: 0 0 54px;
   display: flex;
   flex-direction: column;
@@ -125,34 +218,34 @@
   gap: 4px;
   padding: 8px 4px;
   border-radius: 10px;
-  background: var(--mw-btn);
+  background: var(--wp-btn);
 }
-.mw-hour-time { font-size: 10px; color: var(--mw-muted); }
-.mw-hour-icon { font-size: 22px; }
-.mw-hour-temp { font-size: 14px; font-weight: 600; }
-.mw-hour-rain { font-size: 9px; color: #6cb6ff; min-height: 12px; }
+.wp-hour-time { font-size: 10px; color: var(--wp-muted); }
+.wp-hour-icon { font-size: 22px; }
+.wp-hour-temp { font-size: 14px; font-weight: 600; }
+.wp-hour-rain { font-size: 9px; color: #6cb6ff; min-height: 12px; }
 
 /* ---------- 7 天预报 ---------- */
-.mw-days { display: grid; gap: 7px; }
-.mw-day {
+.wp-days { display: grid; gap: 7px; }
+.wp-day {
   display: grid;
   grid-template-columns: 34px 42px 1fr 34px 70px 34px;
   align-items: center;
   gap: 6px;
   font-size: 12px;
 }
-.mw-day-name { font-weight: 600; white-space: nowrap; }
-.mw-day-icons { font-size: 14px; white-space: nowrap; }
-.mw-day-text { min-width: 0; color: var(--mw-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; }
-.mw-day-temp { text-align: right; font-variant-numeric: tabular-nums; }
-.mw-day-hi { text-align: right; font-weight: 600; }
-.mw-day-bar {
+.wp-day-name { font-weight: 600; white-space: nowrap; }
+.wp-day-icons { font-size: 14px; white-space: nowrap; }
+.wp-day-text { min-width: 0; color: var(--wp-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; }
+.wp-day-temp { text-align: right; font-variant-numeric: tabular-nums; }
+.wp-day-hi { text-align: right; font-weight: 600; }
+.wp-day-bar {
   position: relative;
   height: 4px;
   border-radius: 3px;
-  background: var(--mw-line);
+  background: var(--wp-line);
 }
-.mw-day-bar i {
+.wp-day-bar i {
   position: absolute;
   top: 0;
   bottom: 0;
@@ -161,8 +254,8 @@
 }
 
 /* ---------- 日出日落 ---------- */
-.mw-sun-row { display: flex; justify-content: space-between; gap: 6px; font-size: 11px; color: var(--mw-muted); }
-.mw-sun-track {
+.wp-sun-row { display: flex; justify-content: space-between; gap: 6px; font-size: 11px; color: var(--wp-muted); }
+.wp-sun-track {
   position: relative;
   height: 5px;
   margin-top: 14px;
@@ -170,7 +263,7 @@
   background: linear-gradient(90deg, #ffd27a, #ff9a5c, #ffd27a);
   opacity: .85;
 }
-.mw-sun-track i {
+.wp-sun-track i {
   position: absolute;
   top: -5px;
   width: 13px;
@@ -182,82 +275,82 @@
 }
 
 /* ---------- 天气详情 ---------- */
-.mw-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-.mw-metric {
+.wp-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.wp-metric {
   padding: 8px 10px;
   border-radius: 10px;
-  background: var(--mw-btn);
+  background: var(--wp-btn);
 }
-.mw-metric-k { font-size: 10px; color: var(--mw-muted); }
-.mw-metric-v { font-size: 13px; font-weight: 600; margin-top: 2px; }
+.wp-metric-k { font-size: 10px; color: var(--wp-muted); }
+.wp-metric-v { font-size: 13px; font-weight: 600; margin-top: 2px; }
 
 /* ---------- 空气质量 ---------- */
-.mw-air-head {
+.wp-air-head {
   display: grid;
   grid-template-columns: auto 1fr;
   align-items: center;
   gap: 4px 12px;
   padding: 8px 10px;
   border-radius: 10px;
-  background: var(--mw-btn);
+  background: var(--wp-btn);
   margin-bottom: 10px;
 }
-.mw-air-aqi { grid-row: span 2; font-size: 30px; font-weight: 700; line-height: 1; }
-.mw-air-aqi small { display: block; font-size: 9px; font-weight: 500; color: var(--mw-muted); }
-.mw-air-level { font-size: 14px; font-weight: 700; }
-.mw-air-primary { font-size: 10px; color: var(--mw-muted); }
-.mwq-good .mw-air-aqi, .mwq-good .mw-air-level { color: #37b26b; }
-.mwq-fair .mw-air-aqi, .mwq-fair .mw-air-level { color: #d3b02a; }
-.mwq-light .mw-air-aqi, .mwq-light .mw-air-level { color: #e58b2c; }
-.mwq-moderate .mw-air-aqi, .mwq-moderate .mw-air-level { color: #e05a4a; }
-.mwq-heavy .mw-air-aqi, .mwq-heavy .mw-air-level { color: #b2529e; }
-.mwq-severe .mw-air-aqi, .mwq-severe .mw-air-level { color: #9c3030; }
+.wp-air-aqi { grid-row: span 2; font-size: 30px; font-weight: 700; line-height: 1; }
+.wp-air-aqi small { display: block; font-size: 9px; font-weight: 500; color: var(--wp-muted); }
+.wp-air-level { font-size: 14px; font-weight: 700; }
+.wp-air-primary { font-size: 10px; color: var(--wp-muted); }
+.wpq-good .wp-air-aqi, .wpq-good .wp-air-level { color: #37b26b; }
+.wpq-fair .wp-air-aqi, .wpq-fair .wp-air-level { color: #d3b02a; }
+.wpq-light .wp-air-aqi, .wpq-light .wp-air-level { color: #e58b2c; }
+.wpq-moderate .wp-air-aqi, .wpq-moderate .wp-air-level { color: #e05a4a; }
+.wpq-heavy .wp-air-aqi, .wpq-heavy .wp-air-level { color: #b2529e; }
+.wpq-severe .wp-air-aqi, .wpq-severe .wp-air-level { color: #9c3030; }
 
-.mw-pollutants { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
-.mw-pollutant {
+.wp-pollutants { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.wp-pollutant {
   display: flex;
   justify-content: space-between;
   gap: 4px;
   padding: 6px 8px;
   border-radius: 8px;
-  background: var(--mw-btn);
+  background: var(--wp-btn);
   font-size: 10px;
 }
-.mw-pollutant span { color: var(--mw-muted); }
-.mw-pollutant b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.wp-pollutant span { color: var(--wp-muted); }
+.wp-pollutant b { font-weight: 600; font-variant-numeric: tabular-nums; }
 
 /* ---------- 穿衣提醒 ---------- */
-.mw-clothing {
-  border-color: color-mix(in srgb, var(--mw-accent) 40%, transparent);
-  background: linear-gradient(140deg, color-mix(in srgb, var(--mw-accent) 14%, transparent), transparent 70%);
+.wp-clothing {
+  border-color: color-mix(in srgb, var(--wp-accent) 40%, transparent);
+  background: linear-gradient(140deg, color-mix(in srgb, var(--wp-accent) 14%, transparent), transparent 70%);
 }
-.mw-clothing-temp { font-size: 12px; font-weight: 600; color: var(--mw-accent); margin-bottom: 6px; }
-.mw-clothing ul { margin: 0; padding-left: 18px; }
-.mw-clothing li { font-size: 12px; margin-bottom: 4px; }
-.mw-clothing-index {
+.wp-clothing-temp { font-size: 12px; font-weight: 600; color: var(--wp-accent); margin-bottom: 6px; }
+.wp-clothing ul { margin: 0; padding-left: 18px; }
+.wp-clothing li { font-size: 12px; margin-bottom: 4px; }
+.wp-clothing-index {
   margin-top: 8px;
   padding: 8px 10px;
   border-radius: 10px;
   background: rgba(128, 128, 128, .10);
   font-size: 11px;
 }
-.mw-clothing-index b { display: block; color: var(--mw-accent); margin-bottom: 2px; }
-.mw-clothing-index span { color: var(--mw-muted); }
+.wp-clothing-index b { display: block; color: var(--wp-accent); margin-bottom: 2px; }
+.wp-clothing-index span { color: var(--wp-muted); }
 
 /* ---------- 生活指数 ---------- */
-.mw-indices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-.mw-index {
+.wp-indices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.wp-index {
   padding: 9px;
   border-radius: 10px;
-  background: var(--mw-btn);
+  background: var(--wp-btn);
   min-width: 0;
 }
-.mw-index-emoji { font-size: 18px; line-height: 1.2; }
-.mw-index-name { font-size: 11px; font-weight: 700; margin-top: 2px; }
-.mw-index-level { font-size: 10px; color: var(--mw-accent); margin-top: 1px; }
-.mw-index-text {
+.wp-index-emoji { font-size: 18px; line-height: 1.2; }
+.wp-index-name { font-size: 11px; font-weight: 700; margin-top: 2px; }
+.wp-index-level { font-size: 10px; color: var(--wp-accent); margin-top: 1px; }
+.wp-index-text {
   font-size: 10px;
-  color: var(--mw-muted);
+  color: var(--wp-muted);
   margin-top: 3px;
   display: -webkit-box;
   -webkit-line-clamp: 3;
@@ -267,34 +360,35 @@
 }
 
 /* ---------- 状态与按钮 ---------- */
-.mw-state { text-align: center; padding: 34px 12px; }
-.mw-state-icon { font-size: 40px; }
-.mw-state-title { font-size: 14px; font-weight: 700; margin-top: 10px; }
-.mw-state-text { font-size: 11px; color: var(--mw-muted); margin: 6px 0 14px; }
-.mw-btn {
-  border: 1px solid var(--mw-line);
-  background: var(--mw-btn);
+.wp-state { text-align: center; padding: 34px 12px; }
+.wp-state-icon { font-size: 40px; }
+.wp-state-title { font-size: 14px; font-weight: 700; margin-top: 10px; }
+.wp-state-text { font-size: 11px; color: var(--wp-muted); margin: 6px 0 14px; }
+.wp-btn {
+  border: 1px solid var(--wp-line);
+  background: var(--wp-btn);
   border-radius: 8px;
   padding: 5px 12px;
   font-size: 11px;
   cursor: pointer;
   transition: background .15s ease;
 }
-.mw-btn:hover { background: var(--mw-btn-hover); }
-.mw-btn:active { transform: translateY(1px); }
+.wp-btn:hover { background: var(--wp-btn-hover); }
+.wp-btn:active { transform: translateY(1px); }
 
-.mw-footer {
+.wp-footer {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 8px;
   font-size: 10px;
-  color: var(--mw-muted);
+  color: var(--wp-muted);
   padding: 2px 4px 8px;
 }
 
 @media (max-width: 320px) {
-  .mw-temp { font-size: 46px; }
-  .mw-metrics, .mw-indices, .mw-pollutants { grid-template-columns: minmax(0, 1fr); }
-  .mw-day { grid-template-columns: 30px 34px 1fr 30px 50px 30px; }
+  .wp-header-sub { display: none; }
+  .wp-temp { font-size: 46px; }
+  .wp-metrics, .wp-indices, .wp-pollutants { grid-template-columns: minmax(0, 1fr); }
+  .wp-day { grid-template-columns: 30px 34px 1fr 30px 50px 30px; }
 }

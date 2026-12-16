@@ -26,6 +26,7 @@ export interface WeatherSettings {
   showAir: boolean;
   showIndices: boolean;
   showAlerts: boolean;
+  showHeader: boolean;
 }
 
 export const DEFAULT_SETTINGS: WeatherSettings = {
@@ -42,6 +43,7 @@ export const DEFAULT_SETTINGS: WeatherSettings = {
   showAir: true,
   showIndices: true,
   showAlerts: true,
+  showHeader: true,
 };
 
 // 本插件视图的唯一类型标识，注册视图与侧栏目标共用
@@ -166,6 +168,14 @@ export class WeatherSettingTab extends PluginSettingTab {
               type: "toggle" as const,
               key: "showAlerts",
               defaultValue: DEFAULT_SETTINGS.showAlerts,
+            },
+          },
+          {
+            name: t("set_show_header"),
+            control: {
+              type: "toggle" as const,
+              key: "showHeader",
+              defaultValue: DEFAULT_SETTINGS.showHeader,
             },
           },
         ],

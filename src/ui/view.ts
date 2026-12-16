@@ -57,6 +57,7 @@ export class WeatherView extends ItemView {
       plugin.settings,
       plugin.lastError || plugin.configHint,
       () => void plugin.refreshWeather(true),
+      () => plugin.openSettings(),
     ));
   }
 }

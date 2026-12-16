@@ -134,6 +134,17 @@ export default class WeatherPanelPlugin extends Plugin {
     }
   }
 
+  // 从面板顶部栏打开本插件设置页（app.setting 为 Obsidian 内部 API，类型定义未公开）
+  openSettings(): void {
+    const app = this.app as unknown as {
+      setting?: { open: () => void; openTabById?: (id: string) => void };
+    };
+    const setting = app.setting;
+    if (!setting) return;
+    setting.open();
+    setting.openTabById?.(this.manifest.id);
+  }
+
   refreshViews(): void {
     for (const view of this.weatherViews) view.refresh();
     this.updateStatusBar();

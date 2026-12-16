@@ -1,3 +1,4 @@
+import { getIcon } from "obsidian";
 import type { WeatherSettings } from "../settings/settings";
 import { currentLang, t } from "./i18n";
 import {
@@ -101,13 +102,13 @@ function weatherIcon(code: unknown, night: boolean): { e: string; kind: string }
 
 function aqiLevel(aqi: unknown): { cls: string; label: string } {
   const value = num(aqi);
-  if (value === null) return { cls: "mwq-none", label: t("aqi_none") };
-  if (value <= 50) return { cls: "mwq-good", label: t("aqi_excellent") };
-  if (value <= 100) return { cls: "mwq-fair", label: t("aqi_good") };
-  if (value <= 150) return { cls: "mwq-light", label: t("aqi_light") };
-  if (value <= 200) return { cls: "mwq-moderate", label: t("aqi_moderate") };
-  if (value <= 300) return { cls: "mwq-heavy", label: t("aqi_heavy") };
-  return { cls: "mwq-severe", label: t("aqi_severe") };
+  if (value === null) return { cls: "wpq-none", label: t("aqi_none") };
+  if (value <= 50) return { cls: "wpq-good", label: t("aqi_excellent") };
+  if (value <= 100) return { cls: "wpq-fair", label: t("aqi_good") };
+  if (value <= 150) return { cls: "wpq-light", label: t("aqi_light") };
+  if (value <= 200) return { cls: "wpq-moderate", label: t("aqi_moderate") };
+  if (value <= 300) return { cls: "wpq-heavy", label: t("aqi_heavy") };
+  return { cls: "wpq-severe", label: t("aqi_severe") };
 }
 
 function indexEmoji(item: IndexItem): string {
@@ -133,11 +134,11 @@ function indexEmoji(item: IndexItem): string {
 // ============================================================
 
 function stateCard(icon: string, title: string, text: string): string {
-  return '<div class="mw-state">' +
-    `<div class="mw-state-icon">${icon}</div>` +
-    `<div class="mw-state-title">${esc(title)}</div>` +
-    `<div class="mw-state-text">${esc(text)}</div>` +
-    `<button class="mw-btn mw-refresh" type="button">${esc(t("retry"))}</button>` +
+  return '<div class="wp-state">' +
+    `<div class="wp-state-icon">${icon}</div>` +
+    `<div class="wp-state-title">${esc(title)}</div>` +
+    `<div class="wp-state-text">${esc(text)}</div>` +
+    `<button class="wp-btn wp-refresh" type="button">${esc(t("retry"))}</button>` +
     "</div>";
 }
 
@@ -151,21 +152,21 @@ function renderHero(data: WeatherData, settings: WeatherSettings): string {
   const level = air ? aqiLevel(air.aqi) : null;
   const dateText = String(now.obsTime ?? "").slice(0, 10) || new Date().toISOString().slice(0, 10);
 
-  let html = `<section class="mw-hero mw-kind-${icon.kind}">` +
-    '<div class="mw-hero-head">' +
-      `<div><div class="mw-city">${esc(data.cityName || settings.city)}</div>` +
-      `<div class="mw-date">${esc(dateLabel(dateText))}</div></div>` +
-      `<div class="mw-updated">${esc(t("updated"))} ${esc(fmtClock(now.obsTime ?? ""))}</div>` +
+  let html = `<section class="wp-hero wp-kind-${icon.kind}">` +
+    '<div class="wp-hero-head">' +
+      `<div><div class="wp-city">${esc(data.cityName || settings.city)}</div>` +
+      `<div class="wp-date">${esc(dateLabel(dateText))}</div></div>` +
+      `<div class="wp-updated">${esc(t("updated"))} ${esc(fmtClock(now.obsTime ?? ""))}</div>` +
     "</div>" +
-    '<div class="mw-hero-main">' +
-      `<div class="mw-temp">${fmtTemp(now.temp, settings)}<span>°</span></div>` +
-      '<div class="mw-cond">' +
-        `<div class="mw-cond-icon">${icon.e}</div>` +
-        `<div class="mw-cond-text">${esc(now.text ?? "")}</div>` +
-        `<div class="mw-feels">${esc(t("feels_like"))} ${fmtTemp(now.feelsLike, settings)}°</div>` +
+    '<div class="wp-hero-main">' +
+      `<div class="wp-temp">${fmtTemp(now.temp, settings)}<span>°</span></div>` +
+      '<div class="wp-cond">' +
+        `<div class="wp-cond-icon">${icon.e}</div>` +
+        `<div class="wp-cond-text">${esc(now.text ?? "")}</div>` +
+        `<div class="wp-feels">${esc(t("feels_like"))} ${fmtTemp(now.feelsLike, settings)}°</div>` +
       "</div>" +
     "</div>" +
-    '<div class="mw-hero-pills">' +
+    '<div class="wp-hero-pills">' +
       `<span>${esc(t("high"))} ${high === null ? "--" : fmtTemp(high, settings) + "°"} · ${esc(t("low"))} ${low === null ? "--" : fmtTemp(low, settings) + "°"}</span>` +
       (air ? `<span>${esc(t("air_quality"))} ${esc(level?.label ?? "--")} ${esc(String(air.aqi ?? ""))}</span>` : "") +
     "</div>" +
@@ -173,10 +174,10 @@ function renderHero(data: WeatherData, settings: WeatherSettings): string {
 
   const warnings = data.warning?.warning ?? [];
   if (settings.showAlerts !== false && warnings.length) {
-    html += `<section class="mw-alerts"><h3 class="mw-card-title">⚠️ ${esc(t("alerts"))}</h3>`;
+    html += `<section class="wp-alerts"><h3 class="wp-card-title">⚠️ ${esc(t("alerts"))}</h3>`;
     warnings.slice(0, 3).forEach((warning) => {
-      html += `<div class="mw-alert"><div class="mw-alert-title">⚠️ ${esc(warning.headline || t("alerts"))}</div>` +
-        `<div class="mw-alert-text">${esc(warning.description ?? "")}</div></div>`;
+      html += `<div class="wp-alert"><div class="wp-alert-title">⚠️ ${esc(warning.headline || t("alerts"))}</div>` +
+        `<div class="wp-alert-text">${esc(warning.description ?? "")}</div></div>`;
     });
     html += "</section>";
   }
@@ -186,17 +187,17 @@ function renderHero(data: WeatherData, settings: WeatherSettings): string {
 function renderHourly(data: WeatherData, settings: WeatherSettings): string {
   const hourly = data.hourly?.hourly ?? [];
   if (!hourly.length) return "";
-  let html = `<section class="mw-card"><h3 class="mw-card-title">${esc(t("hourly"))}</h3><div class="mw-hours">`;
+  let html = `<section class="wp-card"><h3 class="wp-card-title">${esc(t("hourly"))}</h3><div class="wp-hours">`;
   hourly.forEach((hour, index) => {
     const icon = weatherIcon(hour.icon, true);
     const precip = num(hour.precip);
-    html += '<div class="mw-hour">' +
-      `<div class="mw-hour-time">${esc(index === 0 ? t("now") : fmtHour(hour.fxTime ?? ""))}</div>` +
-      `<div class="mw-hour-icon">${icon.e}</div>` +
-      `<div class="mw-hour-temp">${fmtTemp(hour.temp, settings)}°</div>` +
+    html += '<div class="wp-hour">' +
+      `<div class="wp-hour-time">${esc(index === 0 ? t("now") : fmtHour(hour.fxTime ?? ""))}</div>` +
+      `<div class="wp-hour-icon">${icon.e}</div>` +
+      `<div class="wp-hour-temp">${fmtTemp(hour.temp, settings)}°</div>` +
       (precip !== null && precip > 0
-        ? `<div class="mw-hour-rain">${precip}${t("unit_mm")}</div>`
-        : '<div class="mw-hour-rain"></div>') +
+        ? `<div class="wp-hour-rain">${precip}${t("unit_mm")}</div>`
+        : '<div class="wp-hour-rain"></div>') +
       "</div>";
   });
   return `${html}</div></section>`;
@@ -215,7 +216,7 @@ function renderDaily(data: WeatherData, settings: WeatherSettings): string {
   });
   if (!Number.isFinite(low) || !Number.isFinite(high) || high === low) high = low + 1;
 
-  let html = `<section class="mw-card"><h3 class="mw-card-title">${esc(t("daily"))}</h3><div class="mw-days">`;
+  let html = `<section class="wp-card"><h3 class="wp-card-title">${esc(t("daily"))}</h3><div class="wp-days">`;
   daily.forEach((day, index) => {
     const dayIcon = weatherIcon(day.iconDay, false);
     const nightIcon = weatherIcon(day.iconNight, true);
@@ -223,13 +224,13 @@ function renderDaily(data: WeatherData, settings: WeatherSettings): string {
     const max = num(day.tempMax);
     const left = min === null ? 0 : clamp(((min - low) / (high - low)) * 100, 0, 100);
     const width = min === null || max === null ? 10 : clamp(((max - min) / (high - low)) * 100, 4, 100);
-    html += '<div class="mw-day">' +
-      `<div class="mw-day-name">${esc(weekday(day.fxDate ?? "", index))}</div>` +
-      `<div class="mw-day-icons"><span>${dayIcon.e}</span>${day.iconNight && day.iconNight !== day.iconDay ? `<span>${nightIcon.e}</span>` : ""}</div>` +
-      `<div class="mw-day-text">${esc(day.textDay ?? "")}</div>` +
-      `<div class="mw-day-temp">${min === null ? "--" : fmtTemp(min, settings) + "°"}</div>` +
-      `<div class="mw-day-bar"><i style="left:${left.toFixed(1)}%;width:${width.toFixed(1)}%"></i></div>` +
-      `<div class="mw-day-temp mw-day-hi">${max === null ? "--" : fmtTemp(max, settings) + "°"}</div>` +
+    html += '<div class="wp-day">' +
+      `<div class="wp-day-name">${esc(weekday(day.fxDate ?? "", index))}</div>` +
+      `<div class="wp-day-icons"><span>${dayIcon.e}</span>${day.iconNight && day.iconNight !== day.iconDay ? `<span>${nightIcon.e}</span>` : ""}</div>` +
+      `<div class="wp-day-text">${esc(day.textDay ?? "")}</div>` +
+      `<div class="wp-day-temp">${min === null ? "--" : fmtTemp(min, settings) + "°"}</div>` +
+      `<div class="wp-day-bar"><i style="left:${left.toFixed(1)}%;width:${width.toFixed(1)}%"></i></div>` +
+      `<div class="wp-day-temp wp-day-hi">${max === null ? "--" : fmtTemp(max, settings) + "°"}</div>` +
       "</div>";
   });
   return `${html}</div></section>`;
@@ -244,10 +245,10 @@ function renderSun(data: WeatherData): string {
   const currentMinute = (Number(current[0]) || 0) * 60 + (Number(current[1]) || 0);
   const progress = set > rise ? clamp(((currentMinute - rise) / (set - rise)) * 100, 0, 100) : 0;
 
-  return '<section class="mw-card mw-sun-card">' +
-    `<h3 class="mw-card-title">${esc(t("sunrise"))} / ${esc(t("sunset"))}</h3>` +
-    `<div class="mw-sun-row"><span>🌅 ${esc(daily0.sunrise)}</span><span>${esc(t("moon_phase"))} ${esc(daily0.moonPhase ?? "")}</span><span>🌇 ${esc(daily0.sunset)}</span></div>` +
-    `<div class="mw-sun-track"><i style="left:${progress.toFixed(1)}%"></i></div>` +
+  return '<section class="wp-card wp-sun-card">' +
+    `<h3 class="wp-card-title">${esc(t("sunrise"))} / ${esc(t("sunset"))}</h3>` +
+    `<div class="wp-sun-row"><span>🌅 ${esc(daily0.sunrise)}</span><span>${esc(t("moon_phase"))} ${esc(daily0.moonPhase ?? "")}</span><span>🌇 ${esc(daily0.sunset)}</span></div>` +
+    `<div class="wp-sun-track"><i style="left:${progress.toFixed(1)}%"></i></div>` +
     "</section>";
 }
 
@@ -269,9 +270,9 @@ function renderDetails(data: WeatherData): string {
     { key: t("dew_point"), value: now.dew === undefined ? "--" : `${now.dew}°` },
     { key: t("uv_index"), value: daily0.uvIndex === undefined ? "--" : String(daily0.uvIndex) },
   ];
-  let html = `<section class="mw-card"><h3 class="mw-card-title">${esc(t("details"))}</h3><div class="mw-metrics">`;
+  let html = `<section class="wp-card"><h3 class="wp-card-title">${esc(t("details"))}</h3><div class="wp-metrics">`;
   items.forEach((item) => {
-    html += `<div class="mw-metric"><div class="mw-metric-k">${esc(item.key)}</div><div class="mw-metric-v">${esc(item.value)}</div></div>`;
+    html += `<div class="wp-metric"><div class="wp-metric-k">${esc(item.key)}</div><div class="wp-metric-v">${esc(item.value)}</div></div>`;
   });
   return `${html}</div></section>`;
 }
@@ -285,25 +286,25 @@ function renderAir(data: WeatherData, settings: WeatherSettings): string {
     ["PM2.5", air.pm2p5], ["PM10", air.pm10], ["O₃", air.o3],
     ["NO₂", air.no2], ["SO₂", air.so2], ["CO", air.co],
   ];
-  let html = `<section class="mw-card"><h3 class="mw-card-title">${esc(t("air_quality"))}</h3>` +
-    `<div class="mw-air-head ${level.cls}"><div class="mw-air-aqi">${esc(String(air.aqi ?? "--"))}<small>${esc(t("aqi"))}</small></div>` +
-    `<div class="mw-air-level">${esc(level.label)}</div>` +
-    `<div class="mw-air-primary">${esc(t("primary_pollutant"))}：${esc(air.primaryPollutant ?? air.primary ?? "--")}</div></div>` +
-    '<div class="mw-pollutants">';
+  let html = `<section class="wp-card"><h3 class="wp-card-title">${esc(t("air_quality"))}</h3>` +
+    `<div class="wp-air-head ${level.cls}"><div class="wp-air-aqi">${esc(String(air.aqi ?? "--"))}<small>${esc(t("aqi"))}</small></div>` +
+    `<div class="wp-air-level">${esc(level.label)}</div>` +
+    `<div class="wp-air-primary">${esc(t("primary_pollutant"))}：${esc(air.primaryPollutant ?? air.primary ?? "--")}</div></div>` +
+    '<div class="wp-pollutants">';
   pollutants.forEach(([name, value]) => {
-    html += `<div class="mw-pollutant"><span>${name}</span><b>${esc(value ?? "--")}</b></div>`;
+    html += `<div class="wp-pollutant"><span>${name}</span><b>${esc(value ?? "--")}</b></div>`;
   });
   return `${html}</div></section>`;
 }
 
 function renderClothing(data: WeatherData, settings: WeatherSettings): string {
   const advice = clothingAdvice(data);
-  let html = `<section class="mw-card mw-clothing"><h3 class="mw-card-title">👕 ${esc(t("clothing_reminder"))}</h3>` +
-    `<div class="mw-clothing-temp">${esc(t("feels_like"))} ${fmtTemp(advice.temp, settings)}°</div><ul>`;
+  let html = `<section class="wp-card wp-clothing"><h3 class="wp-card-title">👕 ${esc(t("clothing_reminder"))}</h3>` +
+    `<div class="wp-clothing-temp">${esc(t("feels_like"))} ${fmtTemp(advice.temp, settings)}°</div><ul>`;
   advice.lines.forEach((line) => { html += `<li>${esc(line)}</li>`; });
   html += "</ul>";
   if (advice.index) {
-    html += `<div class="mw-clothing-index"><b>${esc(advice.index.level ?? "")}</b><span>${esc(advice.index.text ?? "")}</span></div>`;
+    html += `<div class="wp-clothing-index"><b>${esc(advice.index.level ?? "")}</b><span>${esc(advice.index.text ?? "")}</span></div>`;
   }
   return `${html}</section>`;
 }
@@ -312,12 +313,12 @@ function renderIndices(data: WeatherData, settings: WeatherSettings): string {
   if (settings.showIndices === false) return "";
   const annotations = indicesList(data);
   if (!annotations.length) return "";
-  let html = `<section class="mw-card"><h3 class="mw-card-title">${esc(t("life_indices"))}</h3><div class="mw-indices">`;
+  let html = `<section class="wp-card"><h3 class="wp-card-title">${esc(t("life_indices"))}</h3><div class="wp-indices">`;
   annotations.forEach((item) => {
-    html += `<div class="mw-index"><div class="mw-index-emoji">${indexEmoji(item)}</div>` +
-      `<div class="mw-index-name">${esc(item.name ?? "")}</div>` +
-      `<div class="mw-index-level">${esc(item.level ?? "")}</div>` +
-      `<div class="mw-index-text">${esc(item.text ?? "")}</div></div>`;
+    html += `<div class="wp-index"><div class="wp-index-emoji">${indexEmoji(item)}</div>` +
+      `<div class="wp-index-name">${esc(item.name ?? "")}</div>` +
+      `<div class="wp-index-level">${esc(item.level ?? "")}</div>` +
+      `<div class="wp-index-text">${esc(item.text ?? "")}</div></div>`;
   });
   return `${html}</div></section>`;
 }
@@ -326,8 +327,50 @@ function renderFooter(data: WeatherData): string {
   const date = new Date(data.fetchedAt || Date.now());
   const hours = `0${date.getHours()}`.slice(-2);
   const minutes = `0${date.getMinutes()}`.slice(-2);
-  return `<footer class="mw-footer"><span>${esc(t("source"))} · ${esc(t("updated"))} ${hours}:${minutes}</span>` +
-    `<button class="mw-btn mw-refresh" type="button">${esc(t("refresh"))}</button></footer>`;
+  return `<footer class="wp-footer"><span>${esc(t("source"))} · ${esc(t("updated"))} ${hours}:${minutes}</span>` +
+    `<button class="wp-btn wp-refresh" type="button">${esc(t("refresh"))}</button></footer>`;
+}
+
+// ============================================================
+// 顶部栏（参考 Morz 天气面板）
+// ============================================================
+
+type HeaderIcon = "weather" | "refresh" | "settings";
+
+const HEADER_ICONS: Record<HeaderIcon, string> = {
+  weather: '<path d="M12 3v2M4.6 5.6 6 7M3 12h2M19 12h2M17.4 7 16 8"/><circle cx="12" cy="12" r="4"/><path d="M6 18h12a3 3 0 0 0 .3-6A5 5 0 0 0 8.6 13 3 3 0 0 0 6 18z"/>',
+  refresh: '<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>',
+  settings: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/>',
+};
+
+function iconSvg(name: HeaderIcon, size = 14): string {
+  return '<svg xmlns="http://www.w3.org/2000/svg" ' +
+    `width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" ` +
+    'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
+    HEADER_ICONS[name] + "</svg>";
+}
+
+// 顶部栏品牌图标与插件图标保持一致；获取失败时回退到内置天气图标
+function headerBrandIcon(): string {
+  const pluginIcon = getIcon("cloud-sun");
+  return pluginIcon ? pluginIcon.outerHTML : iconSvg("weather", 13);
+}
+
+function renderHeader(settings: WeatherSettings): string {
+  if (settings.showHeader === false) return "";
+  const refreshLabel = esc(t("refresh"));
+  const settingsLabel = esc(t("settings"));
+  return '<header class="wp-header">' +
+    '<div class="wp-header-brand">' +
+      headerBrandIcon() +
+      `<span class="wp-header-name">${esc(t("panel_name"))}</span>` +
+      `<span class="wp-header-sub">${esc(t("source"))}</span>` +
+    "</div>" +
+    '<div class="wp-header-actions">' +
+      `<button class="wp-icon-btn wp-refresh" type="button" title="${refreshLabel}" aria-label="${refreshLabel}">${iconSvg("refresh")}</button>` +
+      `<button class="wp-icon-btn wp-settings" type="button" title="${settingsLabel}" aria-label="${settingsLabel}">${iconSvg("settings")}</button>` +
+    "</div>" +
+    "</header>";
 }
 
 // ============================================================
@@ -340,22 +383,27 @@ export function buildPanel(
   settings: WeatherSettings,
   detail: string,
   onRefresh: () => void,
+  onSettings: () => void,
 ): HTMLElement {
-  const root = createDiv({ cls: "mw-panel" });
+  const root = createDiv({ cls: "wp-panel" });
+  const header = renderHeader(settings);
 
   if (!data) {
-    if (status === "loading") setHtml(root, stateCard("⏳", t("loading"), ""));
-    else if (status === "error") setHtml(root, stateCard("⚠️", t("error"), detail));
-    else setHtml(root, stateCard("🌤️", t("not_configured"), detail || t("not_configured_hint")));
+    if (status === "loading") setHtml(root, header + stateCard("⏳", t("loading"), ""));
+    else if (status === "error") setHtml(root, header + stateCard("⚠️", t("error"), detail));
+    else setHtml(root, header + stateCard("🌤️", t("not_configured"), detail || t("not_configured_hint")));
   } else {
-    setHtml(root, renderHero(data, settings) + renderHourly(data, settings) +
+    setHtml(root, header + renderHero(data, settings) + renderHourly(data, settings) +
       renderDaily(data, settings) + renderSun(data) + renderDetails(data) +
       renderAir(data, settings) + renderClothing(data, settings) +
       renderIndices(data, settings) + renderFooter(data));
   }
 
-  root.querySelectorAll(".mw-refresh").forEach((button) => {
+  root.querySelectorAll(".wp-refresh").forEach((button) => {
     button.addEventListener("click", onRefresh);
+  });
+  root.querySelectorAll(".wp-settings").forEach((button) => {
+    button.addEventListener("click", onSettings);
   });
   return root;
 }

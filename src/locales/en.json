@@ -92,6 +92,8 @@
   "set_show_air": "Show air quality",
   "set_show_indices": "Show lifestyle indices",
   "set_show_alerts": "Show weather alerts",
+  "set_show_header": "Show panel header with refresh and settings buttons",
+  "settings": "Settings",
   "set_privacy": "Privacy",
   "set_privacy_desc": "Weather data is fetched from QWeather. Credentials stay in your vault's data.json; no telemetry is collected.",
   "set_celsius": "Celsius",

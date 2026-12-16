@@ -44,6 +44,7 @@
 | Auto-refresh interval | 30 minutes | 5–180 minutes; refreshes only while the panel is open |
 | Temperature unit | Celsius | Celsius / Fahrenheit |
 | Show air quality / indices / alerts | On | Toggle each section |
+| Show panel header | On | Show the plugin name, refresh button and settings button at the top of the panel |
 
 > **Privacy:** Settings (including credentials) are stored as plain text in `data.json` inside your vault. Do not share the vault or that file if it contains credentials.
 
